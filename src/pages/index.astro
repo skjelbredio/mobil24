@@ -144,7 +144,7 @@ const toggles = [
         {plans.map((p) => (
           <article class="m24-card" data-id={p.id} hidden>
             <div class="top-row" style="width:100%; display:flex; align-items:center; gap:12px; flex-wrap:wrap">
-              <div style="min-width:140px; flex:0.7 1 140px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:16px 0 16px 20px">
+              <div class="card-brand" style="min-width:140px; flex:0.7 1 140px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:16px 0 16px 20px">
                 {LOGOS[p.provider]
                   ? <img src={LOGOS[p.provider]} alt={p.provider} style="height:30px; max-width:100%; object-fit:contain; display:block" />
                   : <span style={`font-weight:800; font-size:18px; color:${BRAND_COLORS[p.provider] || '#17171F'}`}>{p.provider}</span>}
@@ -163,7 +163,7 @@ const toggles = [
                 <div class="m24-cell"><div class="k">Binding</div><div class="v">{p.binding ? `${p.binding} md` : 'Ingen'}</div></div>
                 <div class="m24-cell"><div class="k">eSIM</div><div class="v">{p.esim ? 'Ja' : 'Nei'}</div></div>
               </div>
-              <div style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 10px 16px 0">
+              <div class="card-price" style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 10px 16px 0">
                 <div style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:2px">
                   {p.camp !== null && <span class="camp-badge" style="background:#38E480; color:#17171F; font-size:12px; font-weight:700; border-radius:9px; text-transform:uppercase; line-height:1.2; padding:4px 11px; margin-bottom:4px">Kampanje</span>}
                   <div style="font-size:12px; font-weight:600; color:#8a8a92">Månedspris</div>
@@ -172,15 +172,15 @@ const toggles = [
                 </div>
               </div>
             </div>
-            <div style="width:100%; border-top:1px solid #F1EEE8; display:flex; align-items:stretch; gap:12px; flex-wrap:wrap">
-              <div style="min-width:140px; flex:0.7 1 140px; display:flex; align-items:center; justify-content:center; padding:10px 0 10px 20px">
+            <div class="bottom-row" style="width:100%; border-top:1px solid #F1EEE8; display:flex; align-items:stretch; gap:12px; flex-wrap:wrap">
+              <div class="expand-wrap" style="min-width:140px; flex:0.7 1 140px; display:flex; align-items:center; justify-content:center; padding:10px 0 10px 20px">
                 <button class="expand-btn" style="background:none; border:none; padding:0; font-family:inherit; font-size:13px; font-weight:700; color:#7a7a82; cursor:pointer; display:flex; align-items:center; gap:8px">
                   <span class="expand-label">Mer informasjon</span>
                   <span class="chev"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span>
                 </button>
               </div>
-              <div style="flex:2.6 1 340px; min-width:340px; border-left:1px solid #F1EEE8"></div>
-              <div style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 20px 10px 0">
+              <div class="bottom-spacer" style="flex:2.6 1 340px; min-width:340px; border-left:1px solid #F1EEE8"></div>
+              <div class="card-cta" style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 20px 10px 0">
                 <a href={p.url} rel="nofollow sponsored" target="_blank" class="m24-btn-dark">Gå til tilbudet<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
                 <span style="font-size:11px; font-weight:600; color:#6b6b73; text-transform:uppercase; letter-spacing:0.05em">Annonse</span>
               </div>

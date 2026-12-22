@@ -65,8 +65,21 @@ details > summary::-webkit-details-marker { display: none; }
 .m24-cell .v { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
 
 @media (max-width: 859px) {
-  .m24-cells { min-width: 100%; }
-  .m24-card .top-row { flex-direction: column; }
+  .m24-cells { min-width: 0; width: 100%; grid-template-columns: repeat(2, 1fr); }
+  /* In column direction the desktop flex-basis (140px/340px) would become HEIGHT —
+     kill flex sizing on all card children and stack them naturally. */
+  .m24-card .top-row { flex-direction: column; align-items: stretch; gap: 0; }
+  .m24-card .top-row > *, .m24-card .bottom-row > * { flex: none !important; min-width: 0 !important; }
+  .card-brand { width: 100%; padding: 20px 16px 14px !important; }
+  .m24-cell { padding: 12px 16px !important; border: none !important; border-top: 1px solid #F1EEE8 !important; }
+  .m24-cell:nth-child(odd) { border-right: 1px solid #F1EEE8 !important; }
+  .m24-cell .v { white-space: normal; }
+  .card-price { width: 100%; padding: 16px 16px 18px !important; }
+  .m24-card .bottom-row { flex-direction: column; gap: 0; }
+  .bottom-spacer { display: none; }
+  .card-cta { width: 100%; padding: 12px 16px 0 !important; order: 1; }
+  .card-cta .m24-btn-dark { width: 100%; justify-content: center; padding: 14px 22px; }
+  .expand-wrap { width: 100%; padding: 12px 16px 14px !important; order: 2; }
 }
 
 /* buttons */
