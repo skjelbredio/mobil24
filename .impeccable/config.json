@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-22T14:34:46.137Z",
+        "reason": "Design handoff: same font, lowercase variant as flagged in BaseLayout.astro"
+      }
+    ]
+  }
+}

@@ -50,6 +50,8 @@ details > summary::-webkit-details-marker { display: none; }
 /* plan card */
 .m24-card { background: #fff; border-radius: 15px; box-shadow: 0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding: 0; display: flex; align-items: center; flex-wrap: wrap; position: relative; overflow: hidden; }
 .m24-card[hidden] { display: none !important; }
+/* Cards get order:1..N from JS; keep the load-more button and empty state last */
+#loadMore, #emptyState { order: 9999; }
 .m24-card .details-wrap { width: 100%; display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .2s ease, opacity .2s ease; }
 .m24-card.is-expanded .details-wrap { grid-template-rows: 1fr; opacity: 1; }
 .m24-card .chev { display: inline-flex; transition: transform .15s; transform: rotate(180deg); }
