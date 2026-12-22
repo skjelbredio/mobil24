@@ -21,6 +21,28 @@ const jsonLd = [
     '@context': 'https://schema.org', '@type': 'FAQPage',
     mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
+  {
+    '@context': 'https://schema.org', '@type': 'ItemList',
+    name: 'Mobilabonnement i Norge',
+    description: `Alle ${plans.length} mobilabonnement fra norske operatører, sortert etter pris.`,
+    numberOfItems: plans.length,
+    itemListElement: [...plans]
+      .sort((a, b) => (a.camp ?? a.price) - (b.camp ?? b.price))
+      .slice(0, 25)
+      .map((p, i) => ({
+        '@type': 'ListItem', position: i + 1,
+        item: {
+          '@type': 'Product',
+          name: `${p.provider} ${p.name.startsWith(p.provider) ? p.name.slice(p.provider.length).trim() : p.name}`,
+          description: `${p.dataLabel} mobilabonnement fra ${p.provider} på ${p.net}-nettet${p.friTale ? ' med fri tale' : ''}.`,
+          brand: { '@type': 'Brand', name: p.provider },
+          offers: {
+            '@type': 'Offer', price: (p.camp ?? p.price).toFixed(2), priceCurrency: 'NOK',
+            url: p.url, availability: 'https://schema.org/InStock',
+          },
+        },
+      })),
+  },
 ];
 
 const toggles = [
@@ -50,7 +72,7 @@ const toggles = [
         </div>
       </div>
       <div style="flex:1; min-width:320px; max-width:470px; position:relative; align-self:flex-end">
-        <img src="/assets/slot-hero2.webp" alt="Fornøyd person med mobiltelefon" class="m24-hero-img" style="width:100%; object-fit:cover; object-position:bottom; display:block; position:relative; z-index:0" width="470" height="500" />
+        <img src="/assets/slot-hero2.webp" alt="Fornøyd person med mobiltelefon" class="m24-hero-img" fetchpriority="high" style="width:100%; object-fit:cover; object-position:bottom; display:block; position:relative; z-index:0" width="470" height="500" />
         <div style="position:absolute; top:24px; right:-12px; z-index:1; display:flex; flex-direction:column; gap:14px; align-items:flex-end; pointer-events:none">
           <span style="display:flex; align-items:center; gap:12px; background:#ffffff; border-radius:999px; padding:8px 20px 8px 8px; box-shadow:0 4px 14px rgba(23,23,31,0.14)">
             <span style="width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; background-color:#F0F0F0">🤑</span>
