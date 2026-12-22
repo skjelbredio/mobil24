@@ -41,7 +41,7 @@ import '../styles/global.css';
   {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
 </head>
 <body>
-  <header style="max-width:1240px; margin:0 auto; padding:22px 24px; display:flex; align-items:center; justify-content:space-between">
+  <header style="max-width:1240px; margin:0 auto; padding:22px 24px; display:flex; align-items:center; justify-content:space-between; position:relative">
     <a href="/" aria-label="Mobil24 – til forsiden" style="display:block">
       <img src="/assets/mobil24_logo.svg" alt="Mobil24" style="height:24px; display:block; filter:drop-shadow(0.5px 0 0 #17171F) drop-shadow(-0.5px 0 0 #17171F) drop-shadow(0 0.5px 0 #17171F) drop-shadow(0 -0.5px 0 #17171F)" width="120" height="24" />
     </a>
@@ -49,9 +49,37 @@ import '../styles/global.css';
       <a href="/#liste" class="m24-nav-item" style="text-decoration:none; padding:9px 14px">Sammenlign</a>
       <a href="/om-oss/" class="m24-nav-item" style={`text-decoration:none; padding:9px 14px; ${active === 'om-oss' ? 'border-bottom:2px solid #38E480' : ''}`}>Om oss</a>
       <a href="/kontakt/" class="m24-nav-item" style={`text-decoration:none; padding:9px 14px; ${active === 'kontakt' ? 'border-bottom:2px solid #38E480' : ''}`}>Kontakt</a>
-      <a href="/#liste" style="text-decoration:none; background:#38E480; padding:10px 20px; border-radius:20px; font-weight:700">Kom i gang</a>
+      <a href="/#liste" class="m24-nav-cta" style="text-decoration:none; background:#38E480; padding:10px 20px; border-radius:20px; font-weight:700">Kom i gang</a>
+      <button id="m24Burger" class="m24-burger" aria-label="Åpne meny" aria-expanded="false" aria-controls="m24MobileMenu">
+        <span class="burger-bar"></span><span class="burger-bar"></span><span class="burger-bar"></span>
+      </button>
     </nav>
+    <div id="m24MobileMenu" class="m24-mobile-menu" hidden>
+      <a href="/#liste">Sammenlign</a>
+      <a href="/om-oss/" class={active === 'om-oss' ? 'is-active' : ''}>Om oss</a>
+      <a href="/kontakt/" class={active === 'kontakt' ? 'is-active' : ''}>Kontakt</a>
+      <a href="/personvern/" class={active === 'personvern' ? 'is-active' : ''}>Personvern</a>
+      <a href="/#liste" class="menu-cta">Kom i gang</a>
+    </div>
   </header>
+  <script>
+    const burger = document.getElementById('m24Burger');
+    const menu = document.getElementById('m24MobileMenu');
+    burger?.addEventListener('click', () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
+      burger.classList.toggle('is-open', open);
+      burger.setAttribute('aria-label', open ? 'Lukk meny' : 'Åpne meny');
+    });
+    // close when a link is chosen or viewport grows past mobile
+    menu?.addEventListener('click', (e) => {
+      if (e.target.closest('a')) { menu.hidden = true; burger.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+    window.matchMedia('(min-width: 760px)').addEventListener('change', (m) => {
+      if (m.matches) { menu.hidden = true; burger.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+  </script>
 
   <slot />
 

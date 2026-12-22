@@ -21,7 +21,26 @@ details > summary::-webkit-details-marker { display: none; }
 
 /* --- Header nav (CSS-only responsive) --- */
 .m24-nav-links { display: flex; gap: 10px; align-items: center; }
-@media (max-width: 759px) { .m24-nav-links a.m24-nav-item { display: none; } }
+.m24-burger { display: none; background: none; border: none; cursor: pointer; padding: 10px 2px 10px 12px; flex-direction: column; gap: 5px; }
+.m24-burger .burger-bar { width: 22px; height: 2.5px; border-radius: 2px; background: #17171F; transition: transform .2s ease, opacity .15s ease; }
+.m24-burger.is-open .burger-bar:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+.m24-burger.is-open .burger-bar:nth-child(2) { opacity: 0; }
+.m24-burger.is-open .burger-bar:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+.m24-mobile-menu { display: none; }
+@media (max-width: 759px) {
+  .m24-nav-links a.m24-nav-item, .m24-nav-links a.m24-nav-cta { display: none; }
+  .m24-burger { display: flex; }
+  .m24-mobile-menu:not([hidden]) {
+    display: flex; flex-direction: column;
+    position: absolute; top: calc(100% - 8px); left: 16px; right: 16px; z-index: 50;
+    background: #ffffff; border-radius: 20px; padding: 10px;
+    box-shadow: 0 6px 16px rgba(23,23,31,0.10), 0 16px 40px rgba(23,23,31,0.14);
+  }
+  .m24-mobile-menu a { text-decoration: none; font-size: 16px; font-weight: 700; color: #17171F; padding: 15px 16px; border-radius: 13px; }
+  .m24-mobile-menu a:hover { background: #F6F4F0; }
+  .m24-mobile-menu a.is-active { background: #F6F4F0; box-shadow: inset 3px 0 0 #38E480; }
+  .m24-mobile-menu a.menu-cta { background: #38E480; text-align: center; margin-top: 6px; }
+}
 
 /* --- Comparison list layout --- */
 .m24-list { display: flex; gap: 24px; align-items: flex-start; }
