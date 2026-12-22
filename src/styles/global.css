@@ -116,6 +116,10 @@ details > summary::-webkit-details-marker { display: none; }
   .m24-h2 { font-size: 30px; }
   .m24-hero-img { height: 320px; }
 }
+/* Hide the hero visual (image + badges) on phones */
+@media (max-width: 759px) {
+  .m24-hero-visual { display: none; }
+}
 
 /* subpage heading sizes */
 .m24-h1-sub { font-size: 52px; }
