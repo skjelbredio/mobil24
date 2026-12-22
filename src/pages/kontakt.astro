@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'ContactPage',
+  name: 'Kontakt – Mobil24',
+  description: 'Kontakt Mobil24 – spørsmål om abonnement, feil i priser eller samarbeid.',
+}];
+---
+<BaseLayout
+  title="Kontakt oss – Mobil24"
+  description="Spørsmål om et abonnement, funnet en feil i prisene, eller ønsker du å samarbeide? Vi svarer normalt innen én virkedag."
+  path="/kontakt/"
+  active="kontakt"
+  jsonLd={jsonLd}
+>
+  <main>
+    <section style="background:#E9E4DC; padding:64px 0">
+      <div style="max-width:1240px; margin:0 auto; padding:0 24px">
+        <div style="display:inline-block; background:#17171F; color:#ffffff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; margin-bottom:18px">Kontakt</div>
+        <h1 class="m24-h1-sub" style="margin:0 0 20px; font-weight:800; letter-spacing:-0.035em; line-height:1.12; max-width:720px; text-wrap:pretty">Vi hører gjerne <span style="background:#C9ADEE; padding:2px 14px; border-radius:12px; display:inline-block">fra deg.</span></h1>
+        <p style="margin:0; font-size:18px; color:#4a4a52; max-width:560px; line-height:1.6; text-wrap:pretty">Spørsmål om et abonnement, funnet en feil i prisene, eller ønsker du å samarbeide? Vi svarer normalt innen én virkedag.</p>
+      </div>
+    </section>
+
+    <section aria-label="Kontaktinformasjon og skjema" style="max-width:1240px; margin:0 auto; padding:64px 24px; display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start">
+      <div style="flex:1; min-width:300px; display:flex; flex-direction:column; gap:20px">
+        <div style="background:#ffffff; border-radius:24px; padding:32px 28px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04)">
+          <span style="width:44px; height:44px; border-radius:14px; background:#38E480; display:flex; align-items:center; justify-content:center; margin-bottom:18px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          </span>
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:700">E-post</h2>
+          <p style="margin:0 0 10px; font-size:15px; color:#4a4a52; line-height:1.6">Raskeste vei til svar – både for brukere og operatører.</p>
+          <a href="mailto:post@mobil24.no" style="font-size:16px; font-weight:700; text-decoration:none; border-bottom:2px solid #38E480">post@mobil24.no</a>
+        </div>
+        <div style="background:#ffffff; border-radius:24px; padding:32px 28px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04)">
+          <span style="width:44px; height:44px; border-radius:14px; background:#F5A623; display:flex; align-items:center; justify-content:center; margin-bottom:18px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </span>
+          <h2 style="margin:0 0 6px; font-size:18px; font-weight:700">Postadresse</h2>
+          <address style="margin:0; font-size:15px; color:#4a4a52; line-height:1.7; font-style:normal">707 Technologies<br />Sjøgata 22<br />7600 Levanger</address>
+        </div>
+        <div style="background:#17171F; color:#ffffff; border-radius:24px; padding:28px">
+          <h2 style="margin:0 0 6px; font-size:17px; font-weight:700">Lurer du på noe om abonnement?</h2>
+          <p style="margin:0; font-size:14px; color:#9a9aa2; line-height:1.6">Sjekk først <a href="/#faq" style="color:#C9ADEE">spørsmål og svar</a> – der finner du svar på det vanligste.</p>
+        </div>
+      </div>
+
+      <form aria-label="Kontaktskjema" id="kontaktForm" style="flex:1.4; min-width:320px; background:#ffffff; border-radius:24px; padding:40px 36px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); display:flex; flex-direction:column; gap:18px">
+        <h2 class="m24-h2-sub" style="margin:0 0 4px; font-weight:800; letter-spacing:-0.03em">Send oss en <span style="border-bottom:4px solid #C9ADEE">melding.</span></h2>
+        <div style="display:flex; gap:16px; flex-wrap:wrap">
+          <label style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600">Navn
+            <input type="text" name="navn" autocomplete="name" placeholder="Ditt navn" style="border:1px solid #E7E3DC; border-radius:12px; padding:13px 16px; font-size:15px; background:#FAF9F7; outline-color:#C9ADEE; font-family:inherit" />
+          </label>
+          <label style="flex:1; min-width:200px; display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600">E-post
+            <input type="email" name="epost" autocomplete="email" placeholder="navn@epost.no" style="border:1px solid #E7E3DC; border-radius:12px; padding:13px 16px; font-size:15px; background:#FAF9F7; outline-color:#C9ADEE; font-family:inherit" />
+          </label>
+        </div>
+        <label style="display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600">Hva gjelder det?
+          <select name="tema" style="border:1px solid #E7E3DC; border-radius:12px; padding:13px 16px; font-size:15px; background:#FAF9F7; font-family:inherit; outline-color:#C9ADEE">
+            <option>Spørsmål om et abonnement</option>
+            <option>Feil i priser eller vilkår</option>
+            <option>Samarbeid / annonsering</option>
+            <option>Annet</option>
+          </select>
+        </label>
+        <label style="display:flex; flex-direction:column; gap:8px; font-size:14px; font-weight:600">Melding
+          <textarea name="melding" rows="6" placeholder="Skriv meldingen din her …" style="border:1px solid #E7E3DC; border-radius:12px; padding:13px 16px; font-size:15px; background:#FAF9F7; resize:vertical; outline-color:#C9ADEE; font-family:inherit"></textarea>
+        </label>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+          <button type="submit" class="m24-btn-primary" style="font-size:16px; padding:15px 28px">Send melding <span style="font-weight:800">→</span></button>
+          <span style="font-size:13px; color:#77777f">Vi bruker opplysningene kun til å svare deg. <a href="/personvern/">Les mer om personvern</a>.</span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // mailto-based send (no backend) — mirrors the prototype's behavior
+    const form = document.getElementById('kontaktForm');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const subject = encodeURIComponent(`[Mobil24] ${fd.get('tema')}`);
+      const body = encodeURIComponent(`Navn: ${fd.get('navn')}\nE-post: ${fd.get('epost')}\n\n${fd.get('melding')}`);
+      window.location.href = `mailto:post@mobil24.no?subject=${subject}&body=${body}`;
+    });
+  </script>
+</BaseLayout>

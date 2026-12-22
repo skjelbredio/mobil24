@@ -1,0 +1,88 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  active?: string;
+  jsonLd?: object[];
+}
+const { title, description, path, active = '', jsonLd = [] } = Astro.props;
+const SITE = 'https://mobil24.no';
+const canonical = SITE + path;
+import '../styles/global.css';
+---
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:site_name" content="Mobil24" />
+  <link rel="icon" href="/assets/mobil24_logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+</head>
+<body>
+  <header style="max-width:1240px; margin:0 auto; padding:22px 24px; display:flex; align-items:center; justify-content:space-between">
+    <a href="/" aria-label="Mobil24 – til forsiden" style="display:block">
+      <img src="/assets/mobil24_logo.svg" alt="Mobil24" style="height:24px; display:block; filter:drop-shadow(0.5px 0 0 #17171F) drop-shadow(-0.5px 0 0 #17171F) drop-shadow(0 0.5px 0 #17171F) drop-shadow(0 -0.5px 0 #17171F)" width="120" height="24" />
+    </a>
+    <nav aria-label="Hovedmeny" class="m24-nav-links" style="font-size:14px; font-weight:600">
+      <a href="/#liste" class="m24-nav-item" style="text-decoration:none; padding:9px 14px">Sammenlign</a>
+      <a href="/om-oss/" class="m24-nav-item" style={`text-decoration:none; padding:9px 14px; ${active === 'om-oss' ? 'border-bottom:2px solid #C9ADEE' : ''}`}>Om oss</a>
+      <a href="/kontakt/" class="m24-nav-item" style={`text-decoration:none; padding:9px 14px; ${active === 'kontakt' ? 'border-bottom:2px solid #C9ADEE' : ''}`}>Kontakt</a>
+      <a href="/#liste" style="text-decoration:none; background:#C9ADEE; padding:10px 20px; border-radius:20px; font-weight:700">Kom i gang</a>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer style="max-width:1400px; margin:0 auto; padding:0 16px 20px">
+    <div style="background:#17171F; color:#ffffff; border-radius:28px; padding:64px 32px; position:relative; overflow:hidden">
+      <div style="display:flex; gap:48px; flex-wrap:wrap; justify-content:space-between">
+        <div style="max-width:300px">
+          <img src="/assets/mobil24_logo.svg" alt="Mobil24" style="height:24px; display:block; margin-bottom:16px; filter:invert(1)" width="120" height="24" />
+          <p style="margin:0 0 20px; font-size:14px; color:#9a9aa2; line-height:1.6; text-wrap:pretty">Uavhengig sammenligning av mobilabonnement i Norge. Vi oppdaterer prisene daglig.</p>
+          <div style="display:flex; flex-direction:column; gap:6px; font-size:14px; color:#9a9aa2; line-height:1.6">
+            <span>707 Technologies</span>
+            <span>Sjøgata 22, 7600 Levanger</span>
+            <a href="mailto:post@mobil24.no" style="color:#dddddd; text-decoration:none">post@mobil24.no</a>
+          </div>
+        </div>
+        <div style="display:flex; gap:64px; flex-wrap:wrap">
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <span style="font-size:13px; font-weight:700; color:#77777f; text-transform:uppercase; letter-spacing:0.06em">Sammenlign</span>
+            <a href="/#liste" style="color:#dddddd; font-size:14px; text-decoration:none">Mobilabonnement</a>
+            <a href="/#guide" style="color:#dddddd; font-size:14px; text-decoration:none">Slik velger du</a>
+            <a href="/#faq" style="color:#dddddd; font-size:14px; text-decoration:none">Spørsmål og svar</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:12px">
+            <span style="font-size:13px; font-weight:700; color:#77777f; text-transform:uppercase; letter-spacing:0.06em">Om oss</span>
+            <a href="/om-oss/" style="color:#dddddd; font-size:14px; text-decoration:none">Om Mobil24</a>
+            <a href="/om-oss/#inntekter" style="color:#dddddd; font-size:14px; text-decoration:none">Slik tjener vi penger</a>
+            <a href="/kontakt/" style="color:#dddddd; font-size:14px; text-decoration:none">Kontakt</a>
+            <a href="/personvern/" style="color:#dddddd; font-size:14px; text-decoration:none">Personvern</a>
+          </div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start">
+          <span style="background:#C9ADEE; color:#17171F; font-size:14px; font-weight:700; padding:8px 18px; border-radius:10px; transform:rotate(-4deg)">Lavere pris</span>
+          <span style="background:#F27B6F; color:#17171F; font-size:14px; font-weight:700; padding:8px 18px; border-radius:10px; transform:rotate(3deg); margin-left:24px">Null stress</span>
+          <span style="background:#FF6F42; color:#17171F; font-size:14px; font-weight:700; padding:8px 18px; border-radius:10px; transform:rotate(-2deg)">Bare billigere</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 8px 0; font-size:13px; color:#77777f">
+      <span>© 2026 707 Technologies</span>
+      <span>Priser kan endres av operatørene uten varsel</span>
+    </div>
+  </footer>
+</body>
+</html>

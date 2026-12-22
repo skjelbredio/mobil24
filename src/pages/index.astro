@@ -1,0 +1,395 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fetchPlans, LOGOS, NET_LOGOS, BRAND_COLORS, fmtPrice } from '../data/plans.js';
+
+const plans = await fetchPlans();
+const buildDate = new Date().toISOString().slice(0, 10);
+
+const faq = [
+  { q: 'Hva skjer med nummeret mitt når jeg bytter?', a: 'Du beholder nummeret ditt. Den nye operatøren ordner flyttingen — du trenger ikke si opp det gamle abonnementet selv. Byttet tar vanligvis 1–3 virkedager.' },
+  { q: 'Er billige abonnement dårligere?', a: 'Nei — de bruker samme nett som de store. Forskjellen ligger som regel i hastighet, kundeservice og tilleggstjenester, ikke i dekningen.' },
+  { q: 'Hva betyr datarollover?', a: 'Ubrukt data flyttes til neste måned. Har du 10 GB og bruker 6, starter du neste måned med 14 GB.' },
+  { q: 'Har jeg bindingstid?', a: 'De aller fleste abonnement i Norge er uten binding. Binding forekommer stort sett bare når du kjøper subsidiert mobil sammen med abonnementet.' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', name: 'Mobil24',
+    url: 'https://mobil24.no/', description: 'Uavhengig sammenligning av mobilabonnement i Norge.',
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+
+const toggles = [
+  ['friData', 'Fri data'], ['maks', 'Maks hastighet'], ['friTale', 'Fri tale'],
+  ['rollover', 'Datarollover'], ['kontant', 'Kontantkort'],
+  ['g5', '5G'], ['esim', 'eSIM'], ['promo', 'Vis kampanjepriser'],
+];
+---
+<BaseLayout
+  title="Mobil24 – Sammenlign mobilabonnement i Norge"
+  description={`Sammenlign ${plans.length} mobilabonnement fra alle norske operatører. Oppdatert daglig. Finn billigere abonnement med mer data – gratis og uforpliktende.`}
+  path="/"
+  active="home"
+  jsonLd={jsonLd}
+>
+  <!-- HERO -->
+  <section style="background:#E9E4DC; padding:0">
+    <div style="max-width:1240px; margin:0 auto; padding:0 24px; display:flex; gap:56px; align-items:center; flex-wrap:wrap">
+      <div style="flex:1.1; min-width:320px; padding:56px 0">
+        <h1 class="m24-h1" style="margin:0 0 24px; font-weight:800; letter-spacing:-0.035em; line-height:1.12; text-wrap:pretty">Mobilabonnement<br /><span style="background:#C9ADEE; padding:2px 14px; border-radius:12px; display:inline-block">Billigere</span> og <span style="background:#FF6F42; padding:2px 14px; border-radius:12px; display:inline-block">bedre</span></h1>
+        <p style="margin:0 0 32px; font-size:18px; color:#4a4a52; max-width:440px; line-height:1.6; text-wrap:pretty">Vi sammenligner alle mobilabonnement som tilbys i Norge hver dag, så du kan spare tid og penger.</p>
+        <a href="#liste" class="m24-btn-primary">Sjekk hvor mye du kan spare <span style="font-weight:800">→</span></a>
+        <div style="display:flex; gap:28px; margin-top:44px; flex-wrap:wrap">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#F5A623; display:inline-block"></span>Gratis å bruke</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#FF6F42; display:inline-block"></span>Helt uforpliktende</div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#F27B6F; display:inline-block"></span>Uavhengig</div>
+        </div>
+      </div>
+      <div style="flex:1; min-width:320px; max-width:470px; position:relative; align-self:flex-end">
+        <img src="/assets/slot-hero2.webp" alt="Fornøyd person med mobiltelefon" class="m24-hero-img" style="width:100%; object-fit:cover; object-position:bottom; display:block" width="470" height="500" />
+        <div style="position:absolute; top:24px; right:-12px; display:flex; flex-direction:column; gap:14px; align-items:flex-end; pointer-events:none">
+          <span style="display:flex; align-items:center; gap:12px; background:#ffffff; border-radius:999px; padding:8px 20px 8px 8px; box-shadow:0 4px 14px rgba(23,23,31,0.14)">
+            <span style="width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; background-color:#F0F0F0">🤑</span>
+            <span style="font-size:19px; font-weight:800; letter-spacing:-0.01em">2x</span>
+            <span style="font-size:19px; font-weight:500">Billigere</span>
+          </span>
+          <span style="display:flex; align-items:center; gap:12px; background:#ffffff; border-radius:999px; padding:8px 20px 8px 8px; box-shadow:0 4px 14px rgba(23,23,31,0.14)">
+            <span style="width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:22px; background-color:#F0F0F0">🚀</span>
+            <span style="font-size:19px; font-weight:800; letter-spacing:-0.01em">10x</span>
+            <span style="font-size:19px; font-weight:500">Mer data</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST INTRO -->
+  <div id="liste" style="max-width:1240px; margin:0 auto; padding:48px 24px 20px">
+    <div style="display:inline-block; background:#17171F; color:#ffffff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; margin-bottom:18px">Det er lett å glemme mobilregningen</div>
+    <h2 class="m24-h2" style="margin:0 0 10px; font-weight:800; letter-spacing:-0.03em; text-wrap:pretty">Sammenlign abonnementene.</h2>
+    <p style="margin:0; font-size:17px; color:#4a4a52; max-width:520px; line-height:1.6; text-wrap:pretty">Filtrer på det som er viktig for deg. Små prisforskjeller kan utgjøre store beløp i året.</p>
+  </div>
+
+  <!-- LIST + FILTERS -->
+  <div style="max-width:1240px; margin:0 auto; padding:12px 24px 64px">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; gap:16px; flex-wrap:wrap">
+      <div style="display:flex; gap:12px; align-items:center">
+        <button id="filterToggle" style="display:flex; align-items:center; gap:8px; background:#ffffff; border:none; border-radius:16px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:12px 18px; font-family:inherit; font-size:15px; font-weight:700; color:#17171F; cursor:pointer">Filter
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 4h10M5 8h6M7 12h2" stroke="#17171F" stroke-width="1.8" stroke-linecap="round"></path></svg>
+        </button>
+        <button id="resetBtn" style="background:none; border:none; font-family:inherit; font-size:15px; font-weight:600; color:#5a5a62; cursor:pointer; padding:12px 8px">Tilbakestill filter</button>
+      </div>
+      <div style="display:flex; gap:16px; align-items:center">
+        <span id="countLabel" style="font-size:14px; color:#7a7a82">Viser {plans.length} abonnementer</span>
+        <select id="sortSel" style="background:#ffffff; border:none; border-radius:16px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:12px 18px; font-family:inherit; font-size:15px; font-weight:600; color:#17171F; cursor:pointer">
+          <option value="pris">Pris (billigst)</option>
+          <option value="data">Mest data</option>
+          <option value="navn">Operatør (A–Å)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="m24-list">
+      <aside id="sidebar" class="m24-sidebar">
+        <div style="background:#ffffff; border-radius:15px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:20px">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px">
+            <span style="font-weight:700; font-size:15px">Data</span>
+            <span id="dataLabel" style="font-weight:700; font-size:15px">0 GB</span>
+          </div>
+          <input type="range" id="dataRange" min="0" max="10" step="1" value="0" />
+          <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:13px; color:#8a8a92"><span>0 GB</span><span>Fri data</span></div>
+        </div>
+
+        <div style="background:#ffffff; border-radius:20px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:8px 20px">
+          {toggles.map(([key, label], i) => (
+            <div style={`display:flex; align-items:center; gap:14px; padding:12px 0; ${i < toggles.length - 1 ? 'border-bottom:1px solid #F1EEE8' : ''}`}>
+              <button class="m24-switch" data-toggle={key} aria-pressed={key === 'promo' ? 'true' : 'false'} aria-label={label}><span class="knob"></span></button>
+              <span style="font-size:15px; font-weight:600; flex:1">{label}</span>
+            </div>
+          ))}
+        </div>
+
+        <div style="background:#ffffff; border-radius:20px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:12px">
+          <div style="font-weight:700; font-size:15px; margin-bottom:14px; padding:0 8px">Nettverk</div>
+          <div style="display:flex; background:#F1EEE8; border-radius:14px; padding:4px; gap:4px">
+            <button class="m24-pill is-active" data-net="Alle">Alle</button>
+            <button class="m24-pill" data-net="Telenor" aria-label="Telenor"><img src="/assets/telenor.svg" alt="Telenor" /></button>
+            <button class="m24-pill" data-net="Telia" aria-label="Telia"><img src="/assets/telia.svg" alt="Telia" /></button>
+            <button class="m24-pill" data-net="Ice" aria-label="Ice"><img src="/assets/ice.svg" alt="Ice" /></button>
+          </div>
+        </div>
+
+        <div style="background:#ffffff; border-radius:20px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:12px">
+          <div style="display:flex; gap:8px">
+            <button class="m24-seg is-active" data-seg="Privat">Privat</button>
+            <button class="m24-seg" data-seg="Familie">Familie</button>
+          </div>
+        </div>
+
+        <div style="background:#ffffff; border-radius:20px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:20px">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px">
+            <span style="font-weight:700; font-size:15px">Din alder</span>
+            <span id="ageLabel" style="font-weight:700; font-size:15px">Alle</span>
+          </div>
+          <input type="range" id="ageRange" min="0" max="100" step="1" value="0" />
+          <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:13px; color:#8a8a92"><span>0 år</span><span>100 år</span></div>
+        </div>
+      </aside>
+
+      <main id="planList" style="flex:1; min-width:0; display:flex; flex-direction:column; gap:16px">
+        {plans.map((p) => (
+          <article class="m24-card" data-id={p.id} hidden>
+            <div class="top-row" style="width:100%; display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+              <div style="min-width:140px; flex:0.7 1 140px; display:flex; flex-direction:column; align-items:center; text-align:center; gap:8px; padding:16px 0 16px 20px">
+                {LOGOS[p.provider]
+                  ? <img src={LOGOS[p.provider]} alt={p.provider} style="height:30px; max-width:100%; object-fit:contain; display:block" />
+                  : <span style={`font-weight:800; font-size:18px; color:${BRAND_COLORS[p.provider] || '#17171F'}`}>{p.provider}</span>}
+                <h3 style="margin:0; font-size:19px; font-weight:800; letter-spacing:-0.01em; display:flex; flex-direction:column; gap:2px">
+                  <span style="font-size:13px; font-weight:600; color:#645E65">{p.provider}</span>
+                  <span style="font-weight:700">{p.name.startsWith(p.provider) ? p.name.slice(p.provider.length).trim() : p.name}</span>
+                </h3>
+              </div>
+              <div class="m24-cells">
+                <div class="m24-cell"><div class="k">Data</div><div class="v">{p.dataLabel}</div></div>
+                <div class="m24-cell"><div class="k">Data rollover</div><div class="v">{p.rollover ? 'Ja' : 'Ingen'}</div></div>
+                <div class="m24-cell"><div class="k">Taletid</div><div class="v">{p.friTale ? 'Fri tale' : 'Inkludert'}</div></div>
+                <div class="m24-cell"><div class="k">Nettverk</div><div class="v">{NET_LOGOS[p.net] ? <img src={NET_LOGOS[p.net]} alt={p.net} style="height:18px; display:block" /> : p.net}</div></div>
+                <div class="m24-cell"><div class="k">Hastighet</div><div class="v">{p.speedCap ? `${p.speedCap} Mbit/s` : 'Ubegrenset'}</div></div>
+                <div class="m24-cell"><div class="k">EU/EØS</div><div class="v">{p.euGb ? `${p.euGb} GB` : 'Ja'}</div></div>
+                <div class="m24-cell"><div class="k">Binding</div><div class="v">{p.binding ? `${p.binding} md` : 'Ingen'}</div></div>
+                <div class="m24-cell"><div class="k">eSIM</div><div class="v">{p.esim ? 'Ja' : 'Nei'}</div></div>
+              </div>
+              <div style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; gap:10px; padding:16px 10px 16px 0">
+                <div style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:2px">
+                  {p.camp !== null && <span class="camp-badge" style="background:#38E480; color:#17171F; font-size:12px; font-weight:700; border-radius:9px; text-transform:uppercase; line-height:1.2; padding:4px 11px; margin-bottom:4px">Kampanje</span>}
+                  <div style="font-size:12px; font-weight:600; color:#8a8a92">Månedspris</div>
+                  <div class="price-big" style="font-size:26px; font-weight:800; letter-spacing:-0.02em" data-price={p.price} data-camp={p.camp}>Kr {fmtPrice(p.camp ?? p.price)}</div>
+                  <div class="price-sub" style="font-size:12px; font-weight:600; color:#8a8a92">{p.camp !== null ? `Ord. ${fmtPrice(p.price)}` : 'per måned'}</div>
+                </div>
+              </div>
+            </div>
+            <div style="width:100%; border-top:1px solid #F1EEE8; display:flex; align-items:stretch; gap:12px; flex-wrap:wrap">
+              <div style="min-width:140px; flex:0.7 1 140px; display:flex; align-items:center; justify-content:center; padding:10px 0 10px 20px">
+                <button class="expand-btn" style="background:none; border:none; padding:0; font-family:inherit; font-size:13px; font-weight:700; color:#7a7a82; cursor:pointer; display:flex; align-items:center; gap:8px">
+                  <span class="expand-label">Mer informasjon</span>
+                  <span class="chev"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg></span>
+                </button>
+              </div>
+              <div style="flex:2.6 1 340px; min-width:340px; border-left:1px solid #F1EEE8"></div>
+              <div style="flex:0.8 1 140px; min-width:140px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:10px 20px 10px 0">
+                <a href={p.url} rel="nofollow sponsored" target="_blank" class="m24-btn-dark">Gå til tilbudet<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg></a>
+                <span style="font-size:11px; font-weight:600; color:#6b6b73; text-transform:uppercase; letter-spacing:0.05em">Annonse</span>
+              </div>
+            </div>
+            <div class="details-wrap">
+              <div style="overflow:hidden; min-height:0">
+                <div style="width:100%; display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px; padding:12px; border-top:1px solid #F1EEE8">
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Nettverk</div><div style="font-size:14px; font-weight:700">{p.net}-nettet</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Hastighet</div><div style="font-size:14px; font-weight:700">{p.speedCap ? `Inntil ${p.speedCap} Mbit/s` : 'Maks hastighet'}{p.capGb ? ` (${p.throttle ?? 3} Mbit/s etter ${p.capGb} GB)` : ''}</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Data i EU/EØS</div><div style="font-size:14px; font-weight:700">{p.euGb ? `${p.euGb} GB` : (p.unlimited ? 'Inkludert kvote' : p.dataLabel)}</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Datarollover</div><div style="font-size:14px; font-weight:700">{p.rollover ? 'Ja' : 'Nei'}</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Bindingstid</div><div style="font-size:14px; font-weight:700">{p.binding ? `${p.binding} måneder` : 'Ingen'}</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Ordinær pris</div><div style="font-size:14px; font-weight:700">{fmtPrice(p.price)} kr/mnd</div></div>
+                  <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Aldersgrense</div><div style="font-size:14px; font-weight:700">{p.maxAge ? `Under ${p.maxAge + 1} år` : (p.minAge ? `Fra ${p.minAge} år` : 'Ingen')}</div></div>
+                  {p.priceNote && <div style="background:#F6F4F0; border-radius:12px; padding:12px 16px"><div style="font-size:12px; font-weight:600; color:#8a8a92; margin-bottom:2px">Merknad</div><div style="font-size:14px; font-weight:700">{p.priceNote}</div></div>}
+                </div>
+              </div>
+            </div>
+          </article>
+        ))}
+
+        <div id="emptyState" hidden style="background:#ffffff; border-radius:20px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:48px 32px; text-align:center">
+          <div style="font-size:18px; font-weight:700; margin-bottom:8px">Ingen abonnementer matcher filtrene</div>
+          <div style="font-size:15px; color:#5a5a62; margin-bottom:20px">Prøv å slå av noen filtre, eller start på nytt.</div>
+          <button id="resetBtn2" style="background:#C9ADEE; border:none; border-radius:14px; padding:12px 28px; font-family:inherit; font-size:15px; font-weight:700; color:#17171F; cursor:pointer">Tilbakestill filter</button>
+        </div>
+
+        <button id="loadMore" class="m24-btn-primary" style="align-self:center; margin-top:8px" hidden>Last inn flere <span style="font-weight:800">→</span></button>
+      </main>
+    </div>
+    <p style="margin:16px 4px 0; font-size:13px; color:#9a9aa2">Prisene oppdateres daglig fra operatørenes nettsider. Sist oppdatert: {buildDate}.</p>
+  </div>
+
+  <!-- CTA BAND -->
+  <section style="max-width:1240px; margin:0 auto; padding:0 24px 64px">
+    <div style="background:#ffffff; border-radius:24px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:32px 40px; display:flex; align-items:center; gap:32px; flex-wrap:wrap; justify-content:space-between">
+      <div>
+        <div style="font-size:22px; font-weight:800; letter-spacing:-0.02em">På tide med et <span style="border-bottom:4px solid #C9ADEE">mobilbytte?</span></div>
+        <div style="font-size:15px; color:#5a5a62; margin-top:6px">Sjekk hva du kan spare på få minutter. Det kan utgjøre mange hundrelapper.</div>
+      </div>
+      <div style="display:flex; align-items:center; gap:24px">
+        <span style="background:#FF6F42; color:#17171F; font-size:13px; font-weight:800; padding:18px 14px; border-radius:50%; transform:rotate(-8deg); display:inline-block; width:69px; height:69px; text-align:center">SPAR<br />MER</span>
+        <a href="#liste" class="m24-btn-primary" style="font-size:15px; padding:15px 26px">Sjekk hvor mye du kan spare <span style="font-weight:800">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GUIDE -->
+  <section id="guide" style="max-width:1240px; margin:0 auto; padding:24px 24px 72px">
+    <div style="display:flex; gap:48px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; margin-bottom:40px">
+      <div>
+        <div style="display:inline-block; background:#17171F; color:#ffffff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; margin-bottom:18px">Slik fungerer det</div>
+        <h2 class="m24-h2" style="margin:0; font-weight:800; letter-spacing:-0.03em">Bytt uten <span style="background:#FF6F42; padding:0 12px 6px; border-radius:10px; display:inline-block">stress.</span></h2>
+      </div>
+      <p style="margin:0; font-size:16px; color:#4a4a52; max-width:420px; line-height:1.6; text-wrap:pretty">Du trenger ikke ringe rundt eller lese vilkår selv. Mobil24 gjør sjekken enkel, og du bestemmer alltid om du vil gå videre.</p>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:24px">
+      <div style="background:#ffffff; border-radius:24px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:32px">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:56px">
+          <div style="width:32px; height:32px; border-radius:50%; background:#F1EEE8; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800">1</div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"></path></svg>
+        </div>
+        <h3 style="margin:0 0 10px; font-size:19px; font-weight:800">Sjekk forbruket ditt</h3>
+        <p style="margin:0; font-size:15px; color:#5a5a62; line-height:1.6; text-wrap:pretty">Finn ut hvor mye data du faktisk bruker i operatørens app. De fleste betaler for mer enn de trenger.</p>
+      </div>
+      <div style="background:#ffffff; border-radius:24px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:32px">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:56px">
+          <div style="width:32px; height:32px; border-radius:50%; background:#F1EEE8; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800">2</div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+        </div>
+        <h3 style="margin:0 0 10px; font-size:19px; font-weight:800">Filtrer og sammenlign</h3>
+        <p style="margin:0; font-size:15px; color:#5a5a62; line-height:1.6; text-wrap:pretty">Velg det som betyr noe for deg — data, nettverk, roaming — og se hvilke abonnementer som passer.</p>
+      </div>
+      <div style="background:#ffffff; border-radius:24px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:32px">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:56px">
+          <div style="width:32px; height:32px; border-radius:50%; background:#F1EEE8; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:800">3</div>
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+        </div>
+        <h3 style="margin:0 0 10px; font-size:19px; font-weight:800">Bestem deg i fred og ro</h3>
+        <p style="margin:0; font-size:15px; color:#5a5a62; line-height:1.6; text-wrap:pretty">Ingen plagsomme selgere, ingen forpliktelser. Liker du tilbudet, ordner den nye operatøren byttet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT MATTERS -->
+  <section aria-labelledby="hva-betyr-noe" style="max-width:1240px; margin:0 auto; padding:0 24px 72px">
+    <h2 id="hva-betyr-noe" class="m24-h2" style="margin:0 0 28px; font-weight:800; letter-spacing:-0.03em">Dette bør du se etter.</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px">
+      <article style="background:#ffffff; border-radius:24px; overflow:hidden; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); display:flex; flex-direction:column">
+        <img src="/assets/fri-tale.webp" alt="Mobil med ringeapp og merket Fri tale" loading="lazy" width="1140" height="975" style="width:100%; height:auto; display:block" />
+        <div style="padding:24px 28px 28px; border-top:1px solid #EEEBE5">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:800; letter-spacing:-0.02em">Taletid og SMS</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">De fleste abonnement har fri tale og SMS i Norge. Sjekk om det også gjelder ringing til utlandet.</p>
+        </div>
+      </article>
+      <article style="background:#ffffff; border-radius:24px; overflow:hidden; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); display:flex; flex-direction:column">
+        <img src="/assets/data-rollover.webp" alt="Mobil som viser databruk med data rollover" loading="lazy" width="1140" height="975" style="width:100%; height:auto; display:block" />
+        <div style="padding:24px 28px 28px; border-top:1px solid #EEEBE5">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:800; letter-spacing:-0.02em">Datamengde</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">Velg etter hva du faktisk bruker. Med data rollover tar du med ubrukt data til neste måned.</p>
+        </div>
+      </article>
+      <article style="background:#ffffff; border-radius:24px; overflow:hidden; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); display:flex; flex-direction:column">
+        <img src="/assets/nettverk.webp" alt="Mobil med nettverkssymbol og logoene til Telenor, Telia og Ice" loading="lazy" width="1140" height="975" style="width:100%; height:auto; display:block" />
+        <div style="padding:24px 28px 28px; border-top:1px solid #EEEBE5">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:800; letter-spacing:-0.02em">God dekning</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">Alle abonnement går på Telenor, Telia eller Ice sitt nett. Sjekk dekningen der du bor og ferdes.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- NETWORKS TABLE -->
+  <section style="max-width:1240px; margin:0 auto; padding:0 24px 72px">
+    <div style="display:inline-block; background:#17171F; color:#ffffff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; margin-bottom:18px">Dekning</div>
+    <h2 class="m24-h2" style="margin:0 0 10px; font-weight:800; letter-spacing:-0.03em">De tre <span style="border-bottom:4px solid #FF6F42">nettverkene.</span></h2>
+    <p style="margin:0 0 36px; font-size:16px; color:#4a4a52; max-width:520px; line-height:1.6; text-wrap:pretty">Alt av norske mobilabonnement går over ett av disse tre nettene. Dekningen der du bor betyr mer enn merkenavnet.</p>
+    <div style="background:#ffffff; border-radius:24px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); overflow-x:auto">
+      <table style="width:100%; min-width:720px; border-collapse:collapse; font-size:15px">
+        <thead>
+          <tr style="background:#17171F; color:#ffffff">
+            <th style="text-align:left; padding:18px 24px; font-weight:700">Nettverk</th>
+            <th style="text-align:left; padding:18px 24px; font-weight:700">Befolkningsdekning</th>
+            <th style="text-align:left; padding:18px 24px; font-weight:700">5G-dekning</th>
+            <th style="text-align:left; padding:18px 24px; font-weight:700">Typisk hastighet</th>
+            <th style="text-align:left; padding:18px 24px; font-weight:700">Eksempler på operatører</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid #F1EEE8">
+            <td style="padding:18px 24px; font-weight:700">Telenor</td>
+            <td style="padding:18px 24px">99,9 %</td>
+            <td style="padding:18px 24px">92 %</td>
+            <td style="padding:18px 24px">130–250 Mbit/s</td>
+            <td style="padding:18px 24px; color:#5a5a62">Telenor, Talkmore, PlussMobil, Happybytes, Saga Mobil</td>
+          </tr>
+          <tr style="border-bottom:1px solid #F1EEE8">
+            <td style="padding:18px 24px; font-weight:700">Telia</td>
+            <td style="padding:18px 24px">99,9 %</td>
+            <td style="padding:18px 24px">90 %</td>
+            <td style="padding:18px 24px">120–240 Mbit/s</td>
+            <td style="padding:18px 24px; color:#5a5a62">Telia, OneCall, Chilimobil, MyCall, Fjordkraft</td>
+          </tr>
+          <tr>
+            <td style="padding:18px 24px; font-weight:700">Ice</td>
+            <td style="padding:18px 24px">96 %</td>
+            <td style="padding:18px 24px">75 %</td>
+            <td style="padding:18px 24px">80–180 Mbit/s</td>
+            <td style="padding:18px 24px; color:#5a5a62">Ice</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin:16px 4px 0; font-size:13px; color:#9a9aa2">Illustrative tall. Sjekk operatørens dekningskart for adressen din.</p>
+  </section>
+
+  <!-- FAMILY -->
+  <section style="max-width:1240px; margin:0 auto; padding:0 24px 72px; display:flex; gap:56px; align-items:center; flex-wrap:wrap">
+    <div style="flex:1; min-width:320px; max-width:520px">
+      <img src="/assets/slot-familie2.webp" alt="Familie som bruker mobiltelefoner sammen" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:28px; display:block" width="520" height="360" />
+    </div>
+    <div style="flex:1; min-width:320px">
+      <h2 class="m24-h2" style="margin:0 0 16px; font-weight:800; letter-spacing:-0.03em; text-wrap:pretty">Flere i familien? <span style="background:#C9ADEE; padding:0 12px; border-radius:10px; display:inline-block">Samle alt.</span></h2>
+      <p style="margin:0 0 24px; font-size:16px; color:#4a4a52; line-height:1.7; text-wrap:pretty">De fleste operatører gir rabatt fra andre SIM-kort på samme faktura — typisk 20–50 kr per abonnement. En familie på fire kan spare over 1 500 kr i året bare ved å samle alt hos én operatør.</p>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Familierabatt på hvert ekstra SIM-kort</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Egne barneabonnement med innholdsfilter</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Delt datapott hos flere operatører</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT -->
+  <section style="max-width:1240px; margin:0 auto; padding:0 24px 72px; display:flex; gap:56px; align-items:center; flex-wrap:wrap; flex-direction:row-reverse">
+    <div style="flex:1; min-width:320px; max-width:520px">
+      <img src="/assets/slot-student1.webp" alt="Studenter som ser på mobiltelefon" loading="lazy" style="width:100%; height:360px; object-fit:cover; border-radius:28px; display:block" width="520" height="360" />
+    </div>
+    <div style="flex:1; min-width:320px">
+      <h2 class="m24-h2" style="margin:0 0 16px; font-weight:800; letter-spacing:-0.03em; text-wrap:pretty">Student? <span style="background:#FF6F42; padding:0 12px; border-radius:10px; display:inline-block">Betal mindre.</span></h2>
+      <p style="margin:0 0 24px; font-size:16px; color:#4a4a52; line-height:1.7; text-wrap:pretty">Flere operatører har egne studentrabatter eller ungdomsabonnement med mer data for pengene. Med studentbevis kan du ofte få 30–50 kr avslag i måneden — det blir fort 500 kr i året.</p>
+      <div style="display:flex; flex-direction:column; gap:14px">
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Egne studentpriser hos flere operatører</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Ungdomsabonnement med dobbel data opptil fylte 30</span></div>
+        <div style="display:flex; gap:12px; align-items:baseline"><span style="background:#FF6F42; border-radius:50%; width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-size:12px; font-weight:800; flex-shrink:0; transform:translateY(4px)">✓</span><span style="font-size:15px">Ingen binding — bytt når studietiden er over</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="max-width:1240px; margin:0 auto; padding:0 24px 88px; display:flex; gap:56px; flex-wrap:wrap">
+    <div style="flex:1; min-width:300px">
+      <h2 class="m24-h2" style="margin:0 0 16px; font-weight:800; letter-spacing:-0.03em">Ofte stilte spørsmål</h2>
+      <p style="margin:0 0 24px; font-size:16px; color:#4a4a52; line-height:1.6; max-width:400px; text-wrap:pretty">Her er noen av de vanligste spørsmålene om mobilbytte. Finner du ikke svaret, ta gjerne kontakt.</p>
+      <a href="/kontakt/" style="display:inline-block; background:#17171F; color:#ffffff; font-size:15px; font-weight:700; padding:14px 26px; border-radius:16px; text-decoration:none">Kontakt oss</a>
+    </div>
+    <div style="flex:1.4; min-width:320px; display:flex; flex-direction:column; gap:12px">
+      {faq.map((f, i) => (
+        <details style="background:#ffffff; border-radius:18px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); padding:20px 24px" open={i === 0}>
+          <summary style="font-size:16px; font-weight:700; cursor:pointer; display:flex; justify-content:space-between; align-items:center">{f.q}<span style="color:#9a9aa2">⌄</span></summary>
+          <p style="margin:14px 0 4px; font-size:15px; color:#5a5a62; line-height:1.7; text-wrap:pretty">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script id="plans-data" type="application/json" set:html={JSON.stringify(plans.map(p => ({
+    id: p.id, provider: p.provider, net: p.net, data: p.data, g5: p.g5, maks: p.speedCap === null,
+    friTale: p.friTale, rollover: p.rollover, esim: p.esim, kontant: p.kontant,
+    familie: p.familie, minAge: p.minAge, maxAge: p.maxAge, price: p.price, camp: p.camp,
+  })))} />
+  <script src="../scripts/app.js"></script>
+</BaseLayout>

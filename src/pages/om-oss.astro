@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage',
+  name: 'Om oss – Mobil24',
+  description: 'Uavhengig sammenligning av mobilabonnement i Norge.',
+  mainEntity: {
+    '@type': 'Organization', name: 'Mobil24', legalName: '707 Technologies',
+    email: 'post@mobil24.no',
+    address: { '@type': 'PostalAddress', streetAddress: 'Sjøgata 22', postalCode: '7600', addressLocality: 'Levanger', addressCountry: 'NO' },
+  },
+}];
+---
+<BaseLayout
+  title="Om oss – Mobil24 | Uavhengig sammenligning av mobilabonnement"
+  description="Mobil24 sammenligner mobilabonnement i Norge – uavhengig og gratis. Les hvordan vi jobber, og hvordan vi tjener penger."
+  path="/om-oss/"
+  active="om-oss"
+  jsonLd={jsonLd}
+>
+  <main>
+    <section style="background:#E9E4DC; padding:64px 0">
+      <div style="max-width:1240px; margin:0 auto; padding:0 24px">
+        <div style="display:inline-block; background:#17171F; color:#ffffff; font-size:13px; font-weight:600; padding:8px 16px; border-radius:20px; margin-bottom:18px">Om oss</div>
+        <h1 class="m24-h1-sub" style="margin:0 0 20px; font-weight:800; letter-spacing:-0.035em; line-height:1.12; max-width:720px; text-wrap:pretty">Vi gjør mobilmarkedet <span style="background:#38E480; padding:2px 14px; border-radius:12px; display:inline-block">enklere.</span></h1>
+        <p style="margin:0; font-size:18px; color:#4a4a52; max-width:560px; line-height:1.6; text-wrap:pretty">Mobil24 er en uavhengig sammenligningstjeneste for mobilabonnement i Norge. Vi samler priser og vilkår fra operatørene, slik at du slipper å gjøre det selv.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="hva-vi-gjor" style="max-width:1240px; margin:0 auto; padding:64px 24px 0">
+      <h2 id="hva-vi-gjor" class="m24-h2-sub" style="margin:0 0 28px; font-weight:800; letter-spacing:-0.03em">Hva vi <span style="border-bottom:4px solid #C9ADEE">gjør.</span></h2>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:20px">
+        <div style="background:#ffffff; border-radius:24px; padding:32px 28px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04)">
+          <span style="width:44px; height:44px; border-radius:14px; background:#C9ADEE; display:flex; align-items:center; justify-content:center; margin-bottom:18px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+          </span>
+          <h3 style="margin:0 0 8px; font-size:18px; font-weight:700">Sammenligner priser</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">Vi viser månedspris, datamengde, hastighet og vilkår side om side – slik at forskjellene blir tydelige.</p>
+        </div>
+        <div style="background:#ffffff; border-radius:24px; padding:32px 28px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04)">
+          <span style="width:44px; height:44px; border-radius:14px; background:#38E480; display:flex; align-items:center; justify-content:center; margin-bottom:18px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+          </span>
+          <h3 style="margin:0 0 8px; font-size:18px; font-weight:700">Oppdaterer daglig</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">Priser og kampanjer endres ofte. Systemet vårt sjekker operatørenes priser hver dag, slik at det du ser stemmer.</p>
+        </div>
+        <div style="background:#ffffff; border-radius:24px; padding:32px 28px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04)">
+          <span style="width:44px; height:44px; border-radius:14px; background:#F27B6F; display:flex; align-items:center; justify-content:center; margin-bottom:18px">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17171F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+          </span>
+          <h3 style="margin:0 0 8px; font-size:18px; font-weight:700">Uavhengige</h3>
+          <p style="margin:0; font-size:15px; color:#4a4a52; line-height:1.6; text-wrap:pretty">Ingen operatør eier oss eller bestemmer rekkefølgen. Anbefalingene våre er basert på pris og innhold.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="inntekter" aria-labelledby="inntekter-tittel" style="max-width:1240px; margin:0 auto; padding:64px 24px 0">
+      <div style="background:#ffffff; border-radius:24px; padding:44px 36px; box-shadow:0 1px 3px rgba(23,23,31,0.05), 0 4px 14px rgba(23,23,31,0.04); display:flex; gap:48px; flex-wrap:wrap">
+        <div style="flex:1; min-width:280px">
+          <h2 id="inntekter-tittel" class="m24-h2-sub" style="margin:0 0 14px; font-weight:800; letter-spacing:-0.03em">Slik tjener vi <span style="border-bottom:4px solid #38E480">penger.</span></h2>
+          <p style="margin:0 0 14px; font-size:16px; color:#4a4a52; line-height:1.7; text-wrap:pretty">Mobil24 er gratis å bruke. Når du bestiller et abonnement via en lenke hos oss, kan vi få en provisjon fra operatøren. Det koster ikke deg noe ekstra – prisen er den samme som om du gikk direkte til operatøren.</p>
+          <p style="margin:0; font-size:16px; color:#4a4a52; line-height:1.7; text-wrap:pretty">Provisjon påvirker aldri hvordan vi sorterer eller vurderer abonnementene. Plasseringer som er betalt, merkes alltid tydelig med <strong>«Annonse»</strong>.</p>
+        </div>
+        <div style="flex:0 0 auto; min-width:240px; display:flex; flex-direction:column; gap:14px; justify-content:center">
+          <div style="display:flex; align-items:center; gap:12px; font-size:15px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#38E480; display:inline-block; flex-shrink:0"></span>Gratis for deg – alltid</div>
+          <div style="display:flex; align-items:center; gap:12px; font-size:15px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#C9ADEE; display:inline-block; flex-shrink:0"></span>Annonser merkes tydelig</div>
+          <div style="display:flex; align-items:center; gap:12px; font-size:15px; font-weight:600"><span style="width:18px; height:18px; border-radius:50%; background:#F5A623; display:inline-block; flex-shrink:0"></span>Provisjon styrer ikke rekkefølgen</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Hvem står bak" style="max-width:1240px; margin:0 auto; padding:64px 24px">
+      <div style="background:#17171F; color:#ffffff; border-radius:24px; padding:48px 36px; display:flex; gap:40px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <div style="max-width:560px">
+          <h2 class="m24-h2-sub" style="margin:0 0 12px; font-weight:800; letter-spacing:-0.03em">Hvem står bak?</h2>
+          <p style="margin:0; font-size:16px; color:#9a9aa2; line-height:1.7; text-wrap:pretty">Mobil24 drives av 707 Technologies fra Levanger. Vi er et lite team som er opptatt av at folk ikke skal betale mer enn de må for mobilen. Har du innspill eller funnet en feil? <a href="/kontakt/" style="color:#C9ADEE">Ta kontakt</a> – vi svarer raskt.</p>
+        </div>
+        <a href="/#liste" class="m24-btn-primary">Sammenlign abonnement <span style="font-weight:800">→</span></a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
