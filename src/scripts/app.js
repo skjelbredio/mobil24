@@ -83,8 +83,8 @@ if (plansEl) {
     $('ageLabel').textContent = s.age === 0 ? 'Alle' : `${s.age} år`;
 
     const pct = (v) => (v * 100).toFixed(1) + '%';
-    $('dataRange').style.background = `linear-gradient(to right, #C9ADEE ${pct(s.dataIdx / 10)}, #E7E3DC ${pct(s.dataIdx / 10)})`;
-    $('ageRange').style.background = `linear-gradient(to right, #C9ADEE ${pct(s.age / 100)}, #E7E3DC ${pct(s.age / 100)})`;
+    $('dataRange').style.background = `linear-gradient(to right, #38E480 ${pct(s.dataIdx / 10)}, #E7E3DC ${pct(s.dataIdx / 10)})`;
+    $('ageRange').style.background = `linear-gradient(to right, #38E480 ${pct(s.age / 100)}, #E7E3DC ${pct(s.age / 100)})`;
 
     document.querySelectorAll('.m24-switch').forEach((b) => {
       b.setAttribute('aria-pressed', s[b.dataset.toggle] ? 'true' : 'false');
@@ -118,7 +118,7 @@ if (plansEl) {
   $('filterToggle').addEventListener('click', () => {
     const sb = $('sidebar');
     sb.classList.toggle('is-open');
-    $('filterToggle').style.background = sb.classList.contains('is-open') && window.innerWidth < 860 ? '#C9ADEE' : '#ffffff';
+    $('filterToggle').style.background = sb.classList.contains('is-open') && window.innerWidth < 860 ? '#38E480' : '#ffffff';
   });
 
   // expand/collapse plan details

@@ -70,8 +70,8 @@ details > summary::-webkit-details-marker { display: none; }
 }
 
 /* buttons */
-.m24-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #C9ADEE; color: #17171F; font-size: 16px; font-weight: 700; padding: 16px 28px; border-radius: 16px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
-.m24-btn-primary:hover { background: #BB99E8; color: #17171F; }
+.m24-btn-primary { display: inline-flex; align-items: center; gap: 10px; background: #38E480; color: #17171F; font-size: 16px; font-weight: 700; padding: 16px 28px; border-radius: 16px; text-decoration: none; border: none; cursor: pointer; font-family: inherit; }
+.m24-btn-primary:hover { background: #2FD474; color: #17171F; }
 .m24-btn-dark { background: #17171F; color: #fff; font-size: 14px; font-weight: 700; padding: 12px 22px; border-radius: 14px; text-decoration: none; white-space: nowrap; text-align: center; display: inline-flex; align-items: center; gap: 8px; }
 .m24-btn-dark:hover { background: #2c2c34; color: #fff; }
 
