@@ -110,7 +110,7 @@ details > summary::-webkit-details-marker { display: none; }
 /* responsive type */
 .m24-h1 { font-size: 56px; }
 .m24-h2 { font-size: 38px; }
-.m24-hero-img { height: 500px; }
+.m24-hero-img { height: 400px; }
 @media (max-width: 859px) {
   .m24-h1 { font-size: 38px; }
   .m24-h2 { font-size: 30px; }
