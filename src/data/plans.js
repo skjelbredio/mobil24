@@ -11,6 +11,15 @@ export const LOGOS = {
   ice: '/assets/ice-fd61c649.svg',
   OneCall: '/assets/onecall.svg',
   Talkmore: '/assets/talkmore.svg',
+  Chilimobil: '/assets/chilimobil.svg',
+  'Fjordkraft Mobil': '/assets/fjordkraft.svg',
+  Happybytes: '/assets/happybytes.svg',
+  'Lyca Mobile': '/assets/lyca.svg',
+  MyCall: '/assets/mycall.svg',
+  PlussMobil: '/assets/plussmobil.svg',
+  'Saga Mobil': '/assets/sagamobil.png',
+  'Trøndermobil': '/assets/trondermobil.svg',
+  'Xplora Mobil': '/assets/xplora.png',
 };
 export const NET_LOGOS = {
   Telenor: '/assets/telenor.svg',
